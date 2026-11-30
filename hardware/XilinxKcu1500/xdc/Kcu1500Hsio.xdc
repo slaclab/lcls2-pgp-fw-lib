@@ -23,10 +23,13 @@ create_generated_clock -name clk371 [get_pins -hier -filter {name =~ */U_TimingR
 create_generated_clock -name clk119 [get_pins -hier -filter {name =~ */U_TimingRx/GEN_VEC[0].U_refClkDiv2/O}]
 create_generated_clock -name clk186 [get_pins -hier -filter {name =~ */U_TimingRx/GEN_VEC[1].U_refClkDiv2/O}]
 
+create_generated_clock -name i_clk [get_pins {U_Core/REAL_PCIE.U_AxiPciePhy/U_AxiPcie/inst/pcie3_ip_i/inst/gt_top_i/phy_clk_i/bufg_gt_userclk/O}]
+
 set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {clk156}] -group [get_clocks -include_generated_clocks {qsfp0RefClkP0}]
 set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {clk156}] -group [get_clocks -include_generated_clocks {qsfp0RefClkP1}]
 set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {clk156}] -group [get_clocks -include_generated_clocks {qsfp1RefClkP0}]
 set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {clk156}] -group [get_clocks -include_generated_clocks {qsfp1RefClkP1}]
+set_clock_groups -asynchronous -group [get_clocks -include_generated_clocks {clk156}] -group [get_clocks -include_generated_clocks {i_clk}]
 ##############################################################################
 #### GT Out Clocks
 ##############################################################################
