@@ -60,7 +60,8 @@ entity C1100Hsio is
       EN_LCLS_II_TIMING_G            : boolean                     := true;
       L1_CLK_IS_TIMING_TX_CLK_G      : boolean                     := false;
       TRIGGER_CLK_IS_TIMING_RX_CLK_G : boolean                     := false;
-      EVENT_CLK_IS_TIMING_RX_CLK_G   : boolean                     := false);
+      EVENT_CLK_IS_TIMING_RX_CLK_G   : boolean                     := false;
+      EXTREF_G                       : boolean                     := false);  -- True: timing GT reference from qsfp1RefClkP/N (Si5394 OUT1)
    port (
       ------------------------
       --  Top Level Interfaces
@@ -345,7 +346,8 @@ begin
          AXI_BASE_ADDR_G     => AXIL_CONFIG_C(TIMING_INDEX_C).baseAddr,
          NUM_DETECTORS_G     => 8,
          EN_LCLS_I_TIMING_G  => EN_LCLS_I_TIMING_G,
-         EN_LCLS_II_TIMING_G => EN_LCLS_II_TIMING_G)
+         EN_LCLS_II_TIMING_G => EN_LCLS_II_TIMING_G,
+         EXTREF_G            => EXTREF_G)
       port map (
          -- Reference Clock and Reset
          userClk156 => userClk156,
@@ -387,6 +389,8 @@ begin
          axilWriteMaster => axilWriteMasters(TIMING_INDEX_C),
          axilWriteSlave  => axilWriteSlaves(TIMING_INDEX_C),
          -- GT Serial Ports
+         timingRefClkInP => qsfp1RefClkP,  -- EXTREF_G = TRUE
+         timingRefClkInN => qsfp1RefClkN,  -- EXTREF_G = TRUE
          timingRxP       => qsfp1RxP(1 downto 0),
          timingRxN       => qsfp1RxN(1 downto 0),
          timingTxP       => qsfp1TxP(1 downto 0),
