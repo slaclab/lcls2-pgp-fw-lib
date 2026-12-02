@@ -350,7 +350,7 @@ begin
    U_TimingRx : entity lcls2_pgp_fw_lib.TimingRx
       generic map (
          TPD_G               => TPD_G,
-         USE_GT_REFCLK_G     => true, --false,  -- FALSE: userClk25/userRst25
+         USE_GT_REFCLK_G     => false,  -- FALSE: userClk25/userRst25
          SIMULATION_G        => ROGUE_SIM_EN_G,
          DMA_AXIS_CONFIG_G   => DMA_AXIS_CONFIG_G,
          AXIL_CLK_FREQ_G     => AXIL_CLK_FREQ_G,
